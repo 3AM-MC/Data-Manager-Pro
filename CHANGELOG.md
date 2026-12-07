@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.0.24-beta
+
+### New Content
+- NeoForge 1.21.10 support using `ResourceLocation`, the level server accessor and the enchantment-component lookup.
+- NeoForge 1.21.11 support using `Identifier`, the level server accessor and the enchantment-component lookup.
+- Fabric 1.20.4 support using the 1.20.1 API family and the existing server-holder lifecycle integration.
+
+### Changes
+- The generator matrix now contains 21 directories and 1,932 rendered templates.
+- The validator checks the 1.21.10 and 1.21.11 entity/enchantment accessors and the 1.21.11 identifier rename in addition to the existing trigger and Fabric holder contracts.
+
+### Known Limitations
+- The exact NeoForge 1.21.10 and Fabric 1.21.11 generator archives were checked. No NeoForge 1.21.11 or Fabric 1.20.4 generator jar was available locally; those families were derived from the nearest validated versions and still require real-machine generation and runtime testing.
+
 ## 1.2.0.23-beta
 
 ### Changes

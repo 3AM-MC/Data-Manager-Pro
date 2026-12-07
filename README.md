@@ -11,8 +11,8 @@ File Manager Pro adds file, JSON, ZIP, URL, collection and custom-loot procedure
 Supported generators:
 
 - Forge 1.12.2, 1.20.1, 1.20.4, 1.21.1 and 26.3
-- NeoForge 1.21.1, 1.21.4, 1.21.8, 26.1.2, 26.2 and 26.3
-- Fabric 1.20.1, 1.21.1, 1.21.8, 1.21.11, 26.1.2, 26.2 and 26.3
+- NeoForge 1.21.1, 1.21.4, 1.21.8, 1.21.10, 1.21.11, 26.1.2, 26.2 and 26.3
+- Fabric 1.20.1, 1.20.4, 1.21.1, 1.21.8, 1.21.11, 26.1.2, 26.2 and 26.3
 
 Forge 1.12.2 has no data-pack merge step. The plugin scans the source of every loaded mod, whether that source is a jar or a directory, and combines the matching `data/<namespace>/<path>` files in mod-list order. The first mod in that order wins when two files provide the same loot target.
 

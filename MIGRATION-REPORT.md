@@ -2,7 +2,7 @@
 
 ## Scope
 
-This report covers the MCreator 2026.3 formal port of File Manager Pro, including the added Forge 1.12.2 target. The plugin keeps the 2026.1 feature set:
+This report covers the MCreator 2026.3 formal port of File Manager Pro, including the added Forge 1.12.2, NeoForge 1.21.10/1.21.11 and Fabric 1.20.4 targets. The plugin keeps the 2026.1 feature set:
 
 - custom loot table conditions read from server data packs;
 - file, text, JSON, ZIP and URL procedures with typed file and JSON sockets;
@@ -22,10 +22,13 @@ The 2026.1 generator set is replaced by the 2026.3 generator set. The resource-o
 | NeoForge 1.21.1 | yes |
 | NeoForge 1.21.4 | yes |
 | NeoForge 1.21.8 | yes |
+| NeoForge 1.21.10 | yes |
+| NeoForge 1.21.11 | yes |
 | NeoForge 26.1.2 | yes |
 | NeoForge 26.2 | yes |
 | NeoForge 26.3 | yes |
 | Fabric 1.20.1 | yes |
+| Fabric 1.20.4 | yes |
 | Fabric 1.21.1 | yes |
 | Fabric 1.21.8 | yes |
 | Fabric 1.21.11 | yes |
@@ -59,11 +62,11 @@ ZIP operations are implemented with `java.util.zip`. Adding a file to an existin
 
 Forge 1.12.2 uses Java 8, `net.minecraft.util.ResourceLocation`, `NBTTagCompound`/`NBTTagList`, `ForgeRegistries` and `EnchantmentHelper.getEnchantmentLevel`. It has no per-mod classloader: `Loader.getModClassLoader()` is one global loader for every mod. The plugin therefore reads each `ModContainer.getSource()` as a jar or directory and scans `data/<namespace>/<path>` directly. This is the supported aggregation point for cross-mod data in 1.12.2.
 
-Forge 1.20.1 and 1.20.4 use their Forge registry and resource APIs. Forge 1.21.1 and Forge 26.3 use the modern registry and component APIs. NeoForge 1.21.1, 1.21.4 and 1.21.8 use the NeoForge server lifecycle API. NeoForge 26.1.2, 26.2 and 26.3 use the same modern registry API with the 26.x resource identifiers.
+Forge 1.20.1 and 1.20.4 use their Forge registry and resource APIs. Forge 1.21.1 and Forge 26.3 use the modern registry and component APIs. NeoForge 1.21.1, 1.21.4, 1.21.8, 1.21.10 and 1.21.11 use the NeoForge server lifecycle API. NeoForge 26.1.2, 26.2 and 26.3 use the same modern registry API with the 26.x resource identifiers.
 
-Minecraft 1.21.11 and the 26.x generators use `Identifier` instead of `ResourceLocation`. The generated templates for those families rewrite both the fully qualified type and the constructor call.
+NeoForge 1.21.10 still uses `ResourceLocation`. Minecraft 1.21.11 and the 26.x generators use `Identifier` instead. The generated 1.21.11 and 26.x templates rewrite both the fully qualified type and the constructor call.
 
-Minecraft 1.21.11 and newer no longer expose `Entity.getServer()`. The affected template families use `entity.level().getServer()`.
+Minecraft 1.21.10 and newer no longer expose `Entity.getServer()`. The affected template families use `entity.level().getServer()`.
 
 Fabric does not expose a global current server. Each Fabric generator adds `FmproServerHolder`, registers `ServerLifecycleEvents.SERVER_STARTED` and `SERVER_STOPPED`, and the server-start procedure calls `FmproServerHolder.init()` before registering its loader callback. The helper and loot templates read the captured server from that holder.
 
@@ -71,7 +74,7 @@ The Fabric helper fully qualifies `PackResources.ResourceOutput`, `IoSupplier` a
 
 Minecraft 1.20.6 and newer no longer expose item NBT as a direct `CompoundTag` field. The generated helper stores loot NBT in `CustomData`. Older generators use `ItemStack.setTag`.
 
-The item registry, effect registry and enchantment APIs change across the matrix and are selected by generator family. Fabric 1.20.1 uses `EnchantmentHelper.getItemEnchantmentLevel`; Fabric 1.21.1 and newer use the enchantment-component map; the 26.x families obtain enchantment holders from the server registry.
+The item registry, effect registry and enchantment APIs change across the matrix and are selected by generator family. Fabric 1.20.1 uses `EnchantmentHelper.getItemEnchantmentLevel`; Fabric 1.21.1 and newer, NeoForge 1.21.10 and newer, and the 26.x families use the enchantment-component map; the 26.x server-family helpers obtain enchantment holders from the server registry.
 
 The custom server trigger uses `ServerStartedEvent` on Forge and NeoForge. Fabric initializes `FmproServerHolder` and registers `ServerLifecycleEvents.SERVER_STARTED` from the trigger constructor. Forge 1.12.2 has no matching global event hook in the stock generator, so the plugin overrides both proxy classes and calls `fmpro_server_started` procedures from `serverLoad(FMLServerStartingEvent)`. The trigger class deliberately has no `@SideOnly(SERVER)` annotation because the client proxy must load it in single-player.
 
@@ -99,16 +102,17 @@ The custom server trigger uses `ServerStartedEvent` on Forge and NeoForge. Fabri
 - `mod folder file` resolves `mods` below the game directory. It does not inspect loader-specific mod directories.
 - Custom loot procedures require a block state and an entity. They declare a `blockstate` dependency and therefore appear in block-related procedures; they do not support loot tables without these inputs.
 - Fabric server-dependent data-pack and loot procedures require the generated procedure loader to run. A mod with no external-trigger procedure does not initialize the holder, so those procedures return their fallback values.
+- The exact NeoForge 1.21.10 and Fabric 1.21.11 generator archives were available and checked. No NeoForge 1.21.11 or Fabric 1.20.4 generator jar was installed locally; those template families are derived from the nearest validated 1.21.8/1.20.1 sources and still require real-machine generation and runtime testing.
 - No Minecraft 26.3 merged jar was available for bytecode validation. The 26.3 templates were checked against the 26.3 generator sources and compiled against the 26.2 API jar as the nearest available API surface.
 
 ## Verification
 
-The resource tree is checked with `caches/validate_2026.3.py`: 93 procedure JSON files, 18 generator directories, 7 variables, 3 mappings and one trigger per generator. The Forge 1.12.2 checks also require both proxy overrides, `getModList()`/`getSource()` source scanning and `fmproReadDatapackFolder`.
+The resource tree is checked with `caches/validate_2026.3.py`: 93 procedure JSON files, 21 generator directories, 7 variables, 3 mappings and one trigger per generator. The Forge 1.12.2 checks also require both proxy overrides, `getModList()`/`getSource()` source scanning and `fmproReadDatapackFolder`. The 1.21.10 and 1.21.11 checks require the level server accessor and enchantment-component lookup; the 1.21.11 checks also reject the legacy `ResourceLocation` type.
 
 The formal 2026.3.48716 source was compared with the EAP source. The plugin loader, plugin metadata, procedure and variable classes are unchanged; the generator API differs only by duplicate-fragment filtering in `FragmentsUtils`. FreeMarker 2.3.35 and the common Forge 26.3, NeoForge 26.3 and Fabric 1.21.1 procedure templates also match, so no generator template change was required.
 
-All 1,656 procedure and utility templates render with FreeMarker 2.3.35.
+All 1,932 procedure and utility templates render with FreeMarker 2.3.35.
 
-Fabric helper/loot stubs compile for 1.20.1, 1.21.1, 1.21.8, 1.21.11, 26.1.2, 26.2 and 26.3. The 26.3 pass uses the 26.2 merged API jar and the 26.3 generator templates. The Forge 1.12.2 helper, loot and trigger stubs compile with Java 8 against the recompiled 1.12.2 Minecraft jar and the Forge 1.12.2 userdev jar. The rendered Forge 1.12.2 client and server proxy classes compile on the same classpath and invoke the generated server-start procedure.
+Fabric helper/loot stubs compile for 1.20.1, 1.21.1, 1.21.8, 1.21.11, 26.1.2, 26.2 and 26.3; Fabric 1.20.4 reuses the compiled 1.20.1 template bodies. The NeoForge 1.21.10 helper/loot and trigger stubs compile against the exact 1.21.10 loader jar. The NeoForge 1.21.11 helper/loot API surface is checked against the Fabric 1.21.11 merged jar; an exact NeoForge 1.21.11 loader jar is not installed locally. The 26.3 pass uses the 26.2 merged API jar and the 26.3 generator templates. The Forge 1.12.2 helper, loot and trigger stubs compile with Java 8 against the recompiled 1.12.2 Minecraft jar and the Forge 1.12.2 userdev jar. The rendered Forge 1.12.2 client and server proxy classes compile on the same classpath and invoke the generated server-start procedure.
 
 `gradlew.bat pluginZip` produces `build/distributions/file-manager-pro-2026.3.zip`. Real-machine validation in the formal MCreator 2026.3 build is required before release use.

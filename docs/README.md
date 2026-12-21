@@ -5,16 +5,16 @@ File Manager Pro adds file, text, JSON, ZIP, URL, collection and custom-loot pro
 ## Requirements
 
 - MCreator 2026.3 with resource plugin support
-- Java 21 to build the plugin; Forge 1.12.2 generated projects use Java 8
+- Java 21 to build the plugin; Forge 1.7.10 and 1.12.2 generated projects use Java 8
 - Gradle 9.9.1 when building the plugin from source
 
 Supported generators:
 
-- Forge 1.12.2, 1.20.1, 1.20.4, 1.21.1, 26.3 and 26.4
+- Forge 1.7.10, 1.12.2, 1.20.1, 1.20.4, 1.21.1, 26.3 and 26.4
 - NeoForge 1.21.1, 1.21.4, 1.21.8, 1.21.10, 1.21.11, 26.1.2, 26.2, 26.3 and 26.4
-- Fabric 1.20.1, 1.20.4, 1.21.1, 1.21.8, 1.21.11, 26.1.2, 26.2, 26.3 and 26.4
+- Fabric 1.20.1, 1.20.4, 1.21.1, 1.21.8, 1.21.11, 26.1.2, 26.2, 26.3 and 26.4.1
 
-Forge 1.12.2 has no data-pack merge step. The plugin scans the source of every loaded mod, whether that source is a jar or a directory, and combines the matching `data/<namespace>/<path>` files in mod-list order. The first mod in that order wins when two files provide the same loot target.
+Forge 1.7.10 and 1.12.2 have no data-pack merge step. The plugin scans the source of every loaded mod, whether that source is a jar or a directory, and combines the matching `data/<namespace>/<path>` files in mod-list order. The first mod in that order wins when two files provide the same loot target.
 
 ## Installation
 
@@ -128,6 +128,10 @@ Accepted path forms are `data/<namespace>/<path>.json`, `<namespace>:<path>.json
 - Fabric has no global current-server API. Server-dependent data-pack and loot lookups use a holder initialized by the server-start procedure; this requires at least one external-trigger procedure in the mod.
 - Forge 1.12.2 cache contents are not connected to a data-pack reload event. Call `Load Loot Folder Into Cache` with `force` enabled after changing a data file.
 - Forge 1.12.2 server-start procedures are invoked from both the client and dedicated-server proxies. Do not add a server-only side annotation to a custom server-start procedure.
+- Forge 1.7.10 cache contents are likewise read from loaded mod sources and are not connected to a data-pack reload event. Call the loader with `force` enabled after changing a data file.
+- Forge 1.7.10 server-start procedures are invoked from an `FMLServerStartedEvent` handler on the generated `@Mod` class for both client and dedicated-server runs.
+- Forge 1.7.10 has no off-hand slot. Item, block, enchantment and potion inputs are resolved through the 1.7.10 registries; vanilla enchantments and potions also accept the modern names as aliases. Loot items are returned as a null `ItemStack` when no drop applies, and NBT is stored as legacy tag data on the stack.
+- Forge 1.7.10 generated procedures keep Java 8 source compatibility; the list splitting procedure uses `Arrays.asList` instead of the newer `List.of`.
 
 ## License and Source
 

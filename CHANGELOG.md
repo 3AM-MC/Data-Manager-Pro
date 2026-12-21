@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026.3-1.2.2.4015-beta
+
+### New Content
+- Forge 1.7.10 support with the full file, text, JSON, ZIP, URL, collection and custom-loot procedure set.
+- Cross-mod data aggregation for Forge 1.7.10 through the loaded mod list and each `ModContainer` source, supporting both jar and directory mods.
+
+### Changes
+- Fabric 26.4 support replaced with Fabric 26.4.1, matching the 26.4.1 generator and its fully qualified procedure initialization.
+- Forge 1.7.10 server-start procedures run from an `FMLServerStartedEvent` handler on the generated mod class in single-player and on dedicated servers.
+- Forge 1.7.10 helpers use the 1.7.10 loader directory APIs, legacy block-state wrappers, registries, enchantment and potion lookups and NBT tags, and stay source-compatible with Java 8.
+- The plugin version in `plugin.json` is supplied from the Gradle build properties.
+
 ## 1.2.1.337-beta
 
 ### New Content

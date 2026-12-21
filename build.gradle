@@ -2,14 +2,29 @@ plugins {
     id 'base'
 }
 
-def pluginJson = new groovy.json.JsonSlurper().parse(file('src/main/resources/plugin.json'))
-version = pluginJson.info.version
+version = pluginVersion
 group = 'pro.filemanager'
 
+// Expands the version placeholder in plugin.json inside the build output only.
+// The resource tree under src/ keeps the placeholder so that no hand-written
+// version number can drift away from gradle.properties.
+tasks.register('pluginResources', Copy) {
+    from('src/main/resources')
+    filesMatching('plugin.json') {
+        expand(pluginVersion: pluginVersion)
+    }
+    into layout.buildDirectory.dir('plugin-resources')
+}
+
 tasks.register('pluginZip', Zip) {
+    dependsOn 'pluginResources'
     archiveFileName = 'file-manager-pro-2026.3.zip'
     destinationDirectory = layout.buildDirectory.dir('distributions')
-    from('src/main/resources')
+    from(tasks.named('pluginResources'))
+    from('LICENSE')
+    includeEmptyDirs = false
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
 }
 
 tasks.named('assemble') {

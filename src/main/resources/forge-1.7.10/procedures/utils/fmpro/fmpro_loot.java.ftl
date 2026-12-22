@@ -127,7 +127,7 @@ private static void fmproLootCacheLoad(com.google.gson.JsonObject cache, String 
 				fmproLootWarn("Failed to read cached loot file " + location + ": " + e.getMessage());
 			}
 		}
-		if (entries.size() == 0) {
+		if (entries.entrySet().isEmpty()) {
 			fmproLootWarn("No loot files found in " + folderKey + " for type " + type);
 			if (!force) return;
 		}
@@ -380,7 +380,7 @@ private static double fmproLootValue(com.google.gson.JsonElement element, net.mi
 }
 
 private static void fmproLootApplyNbt(net.minecraft.item.ItemStack stack, com.google.gson.JsonObject nbt) {
-	if (nbt == null || nbt.size() == 0) return;
+	if (nbt == null || nbt.entrySet().isEmpty()) return;
 	net.minecraft.nbt.NBTBase tag = fmproLootTag(nbt);
 	if (tag instanceof net.minecraft.nbt.NBTTagCompound) stack.setTagCompound((net.minecraft.nbt.NBTTagCompound) tag);
 }

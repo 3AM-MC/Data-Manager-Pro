@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.3-1.2.3.4019-beta
+
+### Fixes
+Fixed 2 bug(s).
+- Forge 1.7.10 generated mods failed to compile when JSON array procedures assigned, removed or cleared elements or copied an array, because the bundled Gson 2.2.4 lacks those convenience methods.
+- Forge 1.7.10 custom loot procedures failed to compile when cached loot loading or NBT drop writing checked JSON object size, because Gson 2.2.4 does not expose `JsonObject.size()`.
+
 ## 2026.3-1.2.2.4015-beta
 
 ### New Content

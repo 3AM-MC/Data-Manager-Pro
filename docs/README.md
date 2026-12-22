@@ -132,6 +132,7 @@ Accepted path forms are `data/<namespace>/<path>.json`, `<namespace>:<path>.json
 - Forge 1.7.10 server-start procedures are invoked from an `FMLServerStartedEvent` handler on the generated `@Mod` class for both client and dedicated-server runs.
 - Forge 1.7.10 has no off-hand slot. Item, block, enchantment and potion inputs are resolved through the 1.7.10 registries; vanilla enchantments and potions also accept the modern names as aliases. Loot items are returned as a null `ItemStack` when no drop applies, and NBT is stored as legacy tag data on the stack.
 - Forge 1.7.10 generated procedures keep Java 8 source compatibility; the list splitting procedure uses `Arrays.asList` instead of the newer `List.of`.
+- Forge 1.7.10 generated code targets the Gson 2.2.4 API shipped with the game; JSON array mutation, element removal, array deep copy and JSON object emptiness checks avoid newer Gson methods.
 
 ## License and Source
 

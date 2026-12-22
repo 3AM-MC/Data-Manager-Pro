@@ -298,11 +298,50 @@ private static void fmproJsonArrayAdd(com.google.gson.JsonArray array, Object va
 }
 
 private static void fmproJsonArraySet(com.google.gson.JsonArray array, int index, Object value) {
-	array.set(index, fmproJsonValue(value));
+	if (index < 0 || index >= array.size())
+		throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + array.size());
+	java.util.List<com.google.gson.JsonElement> elements = new java.util.ArrayList<>();
+	for (int i = 0; i < array.size(); i++) elements.add(i == index ? fmproJsonValue(value) : array.get(i));
+	fmproJsonArrayClear(array);
+	for (com.google.gson.JsonElement element : elements) array.add(element);
+}
+
+private static void fmproJsonArrayRemove(com.google.gson.JsonArray array, int index) {
+	if (index < 0 || index >= array.size())
+		throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + array.size());
+	java.util.List<com.google.gson.JsonElement> elements = new java.util.ArrayList<>();
+	for (int i = 0; i < array.size(); i++) if (i != index) elements.add(array.get(i));
+	fmproJsonArrayClear(array);
+	for (com.google.gson.JsonElement element : elements) array.add(element);
 }
 
 private static void fmproJsonArrayClear(com.google.gson.JsonArray array) {
-	while (array.size() > 0) array.remove(0);
+	// Gson 2.2.4 only exposes add and iterator on JsonArray; its iterator is backed by ArrayList.
+	java.util.Iterator<com.google.gson.JsonElement> iterator = array.iterator();
+	while (iterator.hasNext()) {
+		iterator.next();
+		iterator.remove();
+	}
+}
+
+private static com.google.gson.JsonElement fmproJsonDeepCopy(com.google.gson.JsonElement element) {
+	if (element == null || element.isJsonNull() || element.isJsonPrimitive()) return element;
+	if (element.isJsonArray()) {
+		com.google.gson.JsonArray copy = new com.google.gson.JsonArray();
+		for (com.google.gson.JsonElement child : element.getAsJsonArray()) copy.add(fmproJsonDeepCopy(child));
+		return copy;
+	}
+	if (element.isJsonObject()) {
+		com.google.gson.JsonObject copy = new com.google.gson.JsonObject();
+		for (java.util.Map.Entry<String, com.google.gson.JsonElement> entry : element.getAsJsonObject().entrySet())
+			copy.add(entry.getKey(), fmproJsonDeepCopy(entry.getValue()));
+		return copy;
+	}
+	return element;
+}
+
+private static com.google.gson.JsonArray fmproJsonArrayCopy(com.google.gson.JsonArray array) {
+	return fmproJsonDeepCopy(array).getAsJsonArray();
 }
 
 private static void fmproJsonObjectClear(com.google.gson.JsonObject object) {

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.3-1.2.5.4743-beta
+
+### Changes
+
+- The plugin now ships with the English version of the 3AML 1.0 Universal License.
+- The custom-license declaration in the plugin metadata and readme is now in English.
+
 ## 2026.3-1.2.4.4742-beta
 
 ### New Content

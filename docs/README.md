@@ -1,6 +1,6 @@
 # File Manager Pro
 
-File Manager Pro adds file, text, JSON, ZIP, URL, collection and custom-loot procedures to MCreator 2026.1, 2026.2 and 2026.3. It is a resource-only plugin: no Java code is loaded into MCreator itself, and every procedure is generated into the target mod by the selected generator.
+File Manager Pro adds file, text, JSON, ZIP, URL, collection, custom-loot and utility procedures to MCreator 2026.1, 2026.2 and 2026.3. It is a resource-only plugin: no Java code is loaded into MCreator itself, and every procedure is generated into the target mod by the selected generator.
 
 ## Requirements
 
@@ -44,6 +44,8 @@ The plugin registers `File`, `JsonObject`, `JsonArray`, `List`, `Map`, `JsonLoot
 
 ## Procedure Categories
 
+All procedures are grouped under one top-level toolbox category, `File Manager Pro`. Its submenus are `Custom Loot`, `Files`, `JSON`, `Lists`, `Maps`, `Network`, `Utils` and `ZIP`. Existing procedures keep their original behaviour; only their category placement changed. MCreator orders submenus by their displayed names.
+
 ### Files
 
 Game root, config folder and mods folder files; file creation from a path; name, parent and absolute path getters; folder creation, deletion and renaming; existence and folder checks; direct-child folder iteration.
@@ -56,9 +58,13 @@ Read a whole file, read a zero-based line, stream lines in a loop, overwrite, ap
 
 Read and write JSON objects and arrays from files, read an object from a data pack, typed object and array getters, object and array mutation, deep array copy, array iteration, emptiness checks and five value-type predicates.
 
-### ZIP and Network
+### ZIP
 
 Extract a ZIP archive with path-traversal protection, add a file to a new or existing archive, and download a URL to a file.
+
+### Network
+
+Download a URL to a file. This procedure is blocking and runs on the calling thread.
 
 ### Lists and Maps
 
@@ -117,6 +123,14 @@ Example data-pack file:
 
 Accepted path forms are `data/<namespace>/<path>.json`, `<namespace>:<path>.json` and a bare path that uses the `minecraft` namespace. The `.json` suffix is optional.
 
+### Utils
+
+Reusable helper procedures that are not tied to a single file format. Currently it contains one boolean procedure:
+
+- `Is Block Loot Table Empty`: takes a block input of type `MCItemBlock`. It looks up the vanilla loot table registered for that block, reads the table JSON from the server data pack and returns true when the table has no item entries. It does not read the plugin's custom loot files.
+
+Only the structure of the loot table is inspected. A table counts as empty when the block has no loot table, its loot table is `minecraft:empty`, the JSON has no pools or entries, or the only entries are `empty` entries (including `empty` entries nested inside `alternatives`, `group` or `sequence` entries). A referenced table counts as having items; the referenced file is not followed. Conditions such as `random_chance: 0` are ignored, so an item entry with any condition still counts as content. A loot table JSON that cannot be found counts as empty; any other read or parse error propagates as an exception. The check is meant for the server side and needs a running server's data pack; when the block's table already is empty no data pack read is needed. On Forge 1.7.10 and Forge 1.12.2 this procedure always returns true, because those versions have no vanilla JSON loot tables.
+
 ## Behaviour Notes
 
 - File and URL operations are blocking and run on the calling thread.
@@ -137,6 +151,7 @@ Accepted path forms are `data/<namespace>/<path>.json`, `<namespace>:<path>.json
 - Forge 1.7.10 generated code targets the Gson 2.2.4 API shipped with the game; JSON array mutation, element removal, array deep copy and JSON object emptiness checks avoid newer Gson methods.
 - Forge 1.17.1 through 1.19.4 and NeoForge 1.20.1 through 1.20.6 register the server-start trigger on the loader event bus; it runs for both singleplayer integrated servers and dedicated servers. Their loot code resolves items, blocks, enchantments and potion effects through the registries of those versions.
 - On Forge 1.17.1 through 1.19.4 and NeoForge 1.20.1 through 1.20.6, loot NBT is stored as the item stack tag. On NeoForge 1.20.6 it is stored in the `CustomData` component, as on newer versions.
+- `Is Block Loot Table Empty` ignores conditions, weights and rolls and inspects only whether at least one loot pool contains a non-empty entry tree. The input is a static block state, so block-entity contents are not inspected. Run it on the server side; on a client, a block with a non-empty table fails because no server data pack is available. Forge 1.7.10 and Forge 1.12.2 have no vanilla JSON loot tables, so there the procedure always returns true.
 
 ## License and Source
 

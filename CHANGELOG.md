@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026.3-1.2.4.4742-beta
+
+### New Content
+
+- Compatibility with MCreator 2026.1 and 2026.2 in addition to 2026.3.
+- Forge 1.17.1, 1.18.2, 1.19.2 and 1.19.4 generator support with the full file, text, JSON, ZIP, URL, collection and custom-loot procedure set.
+- NeoForge 1.20.1, 1.20.4 and 1.20.6 generator support with the full file, text, JSON, ZIP, URL, collection and custom-loot procedure set.
+
+### Changes
+
+- Building the plugin from source now requires Java 25 and Gradle 9.9.3.
+- The plugin is now distributed under the 3AML 1.0 Universal License.
+
 ## 2026.3-1.2.3.4019-beta
 
 ### Fixes

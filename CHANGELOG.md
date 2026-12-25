@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026.3-1.2.6.4818-beta
+
+### New Content
+
+- A `Utils` procedure submenu with the `Is Block Loot Table Empty` boolean procedure. It takes a block, reads the vanilla loot table registered for that block from the server data pack and returns true when the table has no item entries. Conditions, weights and rolls are ignored, a missing loot table counts as empty, and a table referenced by another loot table counts as having items.
+
+### Changes
+
+- Procedures are grouped under a single `File Manager Pro` toolbox category with the submenus `Custom Loot`, `Files`, `JSON`, `Lists`, `Maps`, `Network`, `Utils` and `ZIP`.
+- Submenu labels use their short names and are ordered by their displayed names.
+- The block loot table check always returns true on Forge 1.7.10 and Forge 1.12.2, which have no vanilla JSON loot tables.
+
 ## 2026.3-1.2.5.4743-beta
 
 ### Changes

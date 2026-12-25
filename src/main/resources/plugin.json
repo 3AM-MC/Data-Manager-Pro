@@ -1,16 +1,13 @@
 {
   "id": "file-manager-pro",
-  "supportedversions": [
-    202600348716,
-    202600344621,
-    2026003
-  ],
+  "supportedversions": [2026001, 2026002, 2026003],
   "weight": 3001,
   "info": {
     "name": "File Manager Pro",
     "description": "Datapack loot conditions, files, JSON, ZIP, URL, lists and maps for procedures",
     "author": "LitQA",
     "credits": "Thanks to Moegirl Deepseek for assistance",
-    "version": "${pluginVersion}"
+    "version": "${pluginVersion}",
+    "license": "本项目使用自定义许可 LicenseRef-3AML-1.0，非 OSI 标准开源许可"
   }
 }

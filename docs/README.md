@@ -1,18 +1,20 @@
 # File Manager Pro
 
-File Manager Pro adds file, text, JSON, ZIP, URL, collection and custom-loot procedures to MCreator 2026.3. It is a resource-only plugin: no Java code is loaded into MCreator itself, and every procedure is generated into the target mod by the selected generator.
+File Manager Pro adds file, text, JSON, ZIP, URL, collection and custom-loot procedures to MCreator 2026.1, 2026.2 and 2026.3. It is a resource-only plugin: no Java code is loaded into MCreator itself, and every procedure is generated into the target mod by the selected generator.
 
 ## Requirements
 
-- MCreator 2026.3 with resource plugin support
-- Java 21 to build the plugin; Forge 1.7.10 and 1.12.2 generated projects use Java 8
-- Gradle 9.9.1 when building the plugin from source
+- MCreator 2026.1, 2026.2 or 2026.3 with resource plugin support
+- Java 25 to build the plugin; Forge 1.7.10 and 1.12.2 generated projects use Java 8
+- Gradle 9.9.3 when building the plugin from source
 
 Supported generators:
 
-- Forge 1.7.10, 1.12.2, 1.20.1, 1.20.4, 1.21.1, 26.3 and 26.4
-- NeoForge 1.21.1, 1.21.4, 1.21.8, 1.21.10, 1.21.11, 26.1.2, 26.2, 26.3 and 26.4
+- Forge 1.7.10, 1.12.2, 1.17.1, 1.18.2, 1.19.2, 1.19.4, 1.20.1, 1.20.4, 1.21.1, 26.3 and 26.4
+- NeoForge 1.20.1, 1.20.4, 1.20.6, 1.21.1, 1.21.4, 1.21.8, 1.21.10, 1.21.11, 26.1.2, 26.2, 26.3 and 26.4
 - Fabric 1.20.1, 1.20.4, 1.21.1, 1.21.8, 1.21.11, 26.1.2, 26.2, 26.3 and 26.4.1
+
+MCreator 2026.1 supports Forge 1.17.1, 1.18.2, 1.19.2, 1.19.4 and 1.20.1, plus NeoForge 1.20.1, 1.20.4, 1.20.6, 1.21.1, 1.21.4 and 1.21.8. Fabric is not supported on MCreator 2026.1. Overlays for generators that a MCreator version does not load are simply not used.
 
 Forge 1.7.10 and 1.12.2 have no data-pack merge step. The plugin scans the source of every loaded mod, whether that source is a jar or a directory, and combines the matching `data/<namespace>/<path>` files in mod-list order. The first mod in that order wins when two files provide the same loot target.
 
@@ -133,9 +135,13 @@ Accepted path forms are `data/<namespace>/<path>.json`, `<namespace>:<path>.json
 - Forge 1.7.10 has no off-hand slot. Item, block, enchantment and potion inputs are resolved through the 1.7.10 registries; vanilla enchantments and potions also accept the modern names as aliases. Loot items are returned as a null `ItemStack` when no drop applies, and NBT is stored as legacy tag data on the stack.
 - Forge 1.7.10 generated procedures keep Java 8 source compatibility; the list splitting procedure uses `Arrays.asList` instead of the newer `List.of`.
 - Forge 1.7.10 generated code targets the Gson 2.2.4 API shipped with the game; JSON array mutation, element removal, array deep copy and JSON object emptiness checks avoid newer Gson methods.
+- Forge 1.17.1 through 1.19.4 and NeoForge 1.20.1 through 1.20.6 register the server-start trigger on the loader event bus; it runs for both singleplayer integrated servers and dedicated servers. Their loot code resolves items, blocks, enchantments and potion effects through the registries of those versions.
+- On Forge 1.17.1 through 1.19.4 and NeoForge 1.20.1 through 1.20.6, loot NBT is stored as the item stack tag. On NeoForge 1.20.6 it is stored in the `CustomData` component, as on newer versions.
 
 ## License and Source
 
-The plugin is released under the Creative Commons Attribution-NonCommercial 4.0 International License; the full text is in `LICENSE`.
+本项目使用自定义许可 LicenseRef-3AML-1.0，非 OSI 标准开源许可
 
-The plugin source is the resource tree of this distribution: generator definitions under `mappings/`, `procedures/`, `triggers/` and `variables/`, shared text in `lang/`, and the plugin metadata in `plugin.json`. No compiled artifact is shipped.
+The complete license text, in English and Simplified Chinese, is in the `LICENSE` file at the repository root and at the root of the plugin archive.
+
+The plugin source is the resource tree of this plugin: generator definitions under `mappings/`, `procedures/`, `triggers/` and `variables/`, shared text in `lang/`, and the plugin metadata in `plugin.json`. No compiled artifact is shipped.

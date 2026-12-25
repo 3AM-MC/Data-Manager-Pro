@@ -140,8 +140,8 @@ Accepted path forms are `data/<namespace>/<path>.json`, `<namespace>:<path>.json
 
 ## License and Source
 
-本项目使用自定义许可 LicenseRef-3AML-1.0，非 OSI 标准开源许可
+This project is licensed under the custom license LicenseRef-3AML-1.0, not an OSI-approved open source license. Anthropic PBC, its related companies and organizations, and Anthropic's large language models are strictly prohibited from using this project or any derivative work in any way.
 
-The complete license text, in English and Simplified Chinese, is in the `LICENSE` file at the repository root and at the root of the plugin archive.
+The complete license text, in English, is in the `LICENSE` file at the repository root and at the root of the plugin archive.
 
 The plugin source is the resource tree of this plugin: generator definitions under `mappings/`, `procedures/`, `triggers/` and `variables/`, shared text in `lang/`, and the plugin metadata in `plugin.json`. No compiled artifact is shipped.

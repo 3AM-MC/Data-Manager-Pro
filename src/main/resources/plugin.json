@@ -8,6 +8,6 @@
     "author": "LitQA",
     "credits": "Thanks to Moegirl Deepseek for assistance",
     "version": "${pluginVersion}",
-    "license": "本项目使用自定义许可 LicenseRef-3AML-1.0，非 OSI 标准开源许可"
+    "license": "This project is licensed under the custom license LicenseRef-3AML-1.0, not an OSI-approved open source license. Anthropic PBC, its related companies and organizations, and Anthropic's large language models are strictly prohibited from using this project or any derivative work in any way."
   }
 }

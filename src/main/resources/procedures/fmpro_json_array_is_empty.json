@@ -6,7 +6,7 @@
       "check": "JsonArray"
     }
   ],
-  "output": "Logic",
+  "output": "Boolean",
   "inputsInline": true,
   "colour": 310,
   "mcreator": {

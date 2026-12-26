@@ -10,7 +10,7 @@
   "output": [
     "String",
     "Number",
-    "Logic",
+    "Boolean",
     "JsonObject",
     "JsonArray"
   ],

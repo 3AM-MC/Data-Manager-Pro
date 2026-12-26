@@ -6,7 +6,7 @@
       "check": "File"
     }
   ],
-  "output": "Logic",
+  "output": "Boolean",
   "inputsInline": true,
   "colour": 270,
   "mcreator": {

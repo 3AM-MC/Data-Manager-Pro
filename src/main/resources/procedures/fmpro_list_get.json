@@ -22,7 +22,7 @@
     "Number",
     "Entity",
     "BlockState",
-    "Logic",
+    "Boolean",
     "Direction",
     "DamageSource",
     "ItemStack",

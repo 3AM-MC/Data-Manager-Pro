@@ -6,7 +6,7 @@
       "check": "MCItemBlock"
     }
   ],
-  "output": "Logic",
+  "output": "Boolean",
   "inputsInline": true,
   "colour": 170,
   "mcreator": {

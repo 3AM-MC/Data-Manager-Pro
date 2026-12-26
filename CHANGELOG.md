@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.3-1.2.7.4832-beta
+
+### Fixes
+Fixed 2 bug(s).
+- The `Is Block Loot Table Empty` procedure and eight other boolean-valued procedures (file exists, file is folder, JSON array is empty and the five JSON value type checks) could not be used as true/false values in procedure conditions, because they declared the legacy `Logic` output type instead of the `Boolean` type expected by MCreator 2026.3.
+- The JSON array element getter, current JSON array element, JSON object value getter, list element getter and map value getter could not connect to boolean-value inputs when their return type was set to a boolean value, because their list of possible output types named it `Logic`.
+
 ## 2026.3-1.2.6.4818-beta
 
 ### New Content
